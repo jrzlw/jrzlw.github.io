@@ -1,0 +1,40 @@
+.transmit-page { max-width: 900px; margin: 0 auto; color: #263238; }
+.transmit-page * { box-sizing: border-box; }
+.transmit-page [hidden] { display: none !important; }
+.transmit-page button { border: 0; border-radius: 9px; padding: 10px 15px; background: #4f6f8f; color: #fff; font: inherit; cursor: pointer; }
+.transmit-page button:hover { background: #385571; }
+.transmit-page button.transmit-secondary { background: #e7edf3; color: #263238; }
+.transmit-page button.transmit-secondary:hover { background: #d8e2eb; }
+.transmit-page button:disabled { opacity: .5; cursor: default; }
+.transmit-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; }
+.transmit-status, .transmit-action-status { color: #617080; font-size: 14px; }
+.transmit-status.error, .transmit-action-status.error { color: #b42318; }
+.transmit-chat { position: relative; display: flex; flex-direction: column; height: min(70vh, 720px); min-height: 440px; overflow: hidden; border: 1px solid #dce4eb; border-radius: 16px; background: #f5f7fa; box-shadow: 0 8px 24px rgba(38,50,56,.06); }
+.transmit-timeline { flex: 1; overflow-y: auto; padding: 20px 18px; }
+#transmitMore { display: block; margin: 0 auto 18px; font-size: 13px; }
+.transmit-messages { display: flex; flex-direction: column; gap: 14px; }
+.transmit-empty { margin: auto; padding: 70px 10px; color: #82909d; text-align: center; }
+.transmit-message { display: flex; flex-direction: column; align-items: flex-start; }
+.transmit-message.mine { align-items: flex-end; }
+.transmit-meta { margin: 0 5px 5px; color: #82909d; font-size: 12px; }
+.transmit-bubble { max-width: min(78%, 550px); padding: 10px 14px; border: 1px solid #e2e8ee; border-radius: 14px 14px 14px 4px; background: #fff; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.55; }
+.transmit-message.mine .transmit-bubble { border-color: #4f6f8f; border-radius: 14px 14px 4px 14px; background: #4f6f8f; color: white; }
+.transmit-file-name { display: block; margin-bottom: 4px; font-weight: 700; }
+.transmit-file-size { font-size: 12px; opacity: .8; }
+.transmit-bubble button.transmit-download { display: block; margin-top: 9px; padding: 5px 9px; background: #e7edf3; color: #263238; font-size: 13px; }
+.transmit-message.mine .transmit-bubble button.transmit-download { background: rgba(255,255,255,.9); }
+.transmit-composer { display: flex; align-items: flex-end; gap: 10px; padding: 12px; border-top: 1px solid #e1e7ec; background: #fff; }
+.transmit-composer textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 150px; resize: vertical; padding: 10px 12px; border: 1px solid #ccd5df; border-radius: 9px; font: inherit; line-height: 1.4; }
+.transmit-composer #transmitAttach { width: 44px; height: 44px; padding: 0; font-size: 25px; line-height: 1; }
+.transmit-composer #transmitSend { min-height: 44px; }
+.transmit-action-status { min-height: 22px; padding: 0 14px 5px; background: #fff; }
+.transmit-drop-hint { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; border: 3px dashed #4f6f8f; background: rgba(237,244,251,.94); color: #385571; font-size: 22px; font-weight: 700; pointer-events: none; }
+.transmit-config-dialog { width: min(620px, calc(100% - 28px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid #d7e0e9; border-radius: 14px; color: #263238; box-shadow: 0 20px 60px rgba(24,39,54,.22); }
+.transmit-config-dialog::backdrop { background: rgba(24,39,54,.55); }
+.transmit-config-body { padding: 24px; }
+.transmit-config-body h2 { margin: 0 0 18px; }
+.transmit-config-body label { display: block; margin: 14px 0 6px; font-weight: 700; }
+.transmit-config-body input { width: 100%; height: 42px; padding: 0 11px; border: 1px solid #ccd5df; border-radius: 8px; background: #fff; color: #263238; font: inherit; }
+.transmit-config-body p { margin: 16px 0; color: #617080; font-size: 14px; }
+.transmit-config-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+@media (max-width: 600px) { .transmit-chat { height: 68vh; min-height: 380px; } .transmit-timeline { padding: 12px 10px; } .transmit-bubble { max-width: 88%; } .transmit-composer { gap: 6px; padding: 8px; } .transmit-composer textarea { font-size: 14px; } }
