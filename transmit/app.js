@@ -6,6 +6,7 @@
   const configStatus = el('transmitConfigStatus');
   const dialog = el('transmitConfigDialog');
   const endpointInput = el('transmitEndpoint');
+  const tokenInput = el('transmitToken');
   const nicknameInput = el('transmitNickname');
   const timeline = el('transmitTimeline');
   const messages = el('transmitMessages');
@@ -19,6 +20,7 @@
   const configKey = 'transmit.config.v1';
   const clientKey = 'transmit.clientId.v1';
   let endpoint = '';
+  let token = '';
   let nickname = '';
   let clientId = '';
   let maxUploadBytes = Infinity;
@@ -48,6 +50,7 @@
 
   async function api(path, options = {}) {
     const headers = new Headers(options.headers || {});
+    headers.set('Authorization', 'Bearer ' + token);
     let response;
     try {
       response = await fetch(endpoint + path, { ...options, headers, cache: 'no-store' });
@@ -56,6 +59,7 @@
     }
     if (!response.ok) {
       const errors = {
+        unauthorized: '访问令牌不正确。',
         origin_not_allowed: '服务未允许当前博客域名，请检查 allowedOrigins。',
         file_too_large: '文件超过服务设置的大小限制。',
         file_missing: '文件在服务机器上已丢失。',
@@ -75,6 +79,7 @@
 
   function openConfig() {
     endpointInput.value = endpoint;
+    tokenInput.value = token;
     nicknameInput.value = nickname;
     setStatus(configStatus, '');
     if (!dialog.open) dialog.showModal();
@@ -238,8 +243,8 @@
   el('transmitCloseConfig').addEventListener('click', () => dialog.close());
   el('transmitClearConfig').addEventListener('click', () => {
     try { localStorage.removeItem(configKey); localStorage.removeItem('transmit.endpoint'); } catch {}
-    endpoint = '';
-    endpointInput.value = '';
+    endpoint = token = '';
+    endpointInput.value = tokenInput.value = '';
     events = [];
     hasMore = false;
     setConnected(false);
@@ -250,10 +255,13 @@
   el('transmitSaveConfig').addEventListener('click', () => {
     try {
       const nextEndpoint = parseEndpoint(endpointInput.value);
+      const nextToken = tokenInput.value.trim();
       const nextNickname = nicknameInput.value.trim().slice(0, 40) || `设备-${clientId.slice(0, 6)}`;
-      localStorage.setItem(configKey, JSON.stringify({ endpoint: nextEndpoint, nickname: nextNickname }));
+      if (!nextToken) throw new Error('请输入访问令牌。');
+      localStorage.setItem(configKey, JSON.stringify({ endpoint: nextEndpoint, token: nextToken, nickname: nextNickname }));
       localStorage.removeItem('transmit.endpoint');
       endpoint = nextEndpoint;
+      token = nextToken;
       nickname = nextNickname;
       dialog.close();
       connect();
@@ -313,10 +321,10 @@
     clientId = localStorage.getItem(clientKey) || crypto.randomUUID();
     localStorage.setItem(clientKey, clientId);
     const saved = JSON.parse(localStorage.getItem(configKey) || 'null');
-    if (saved?.endpoint) {
+    if (saved?.endpoint && saved?.token) {
       endpoint = parseEndpoint(saved.endpoint);
+      token = saved.token;
       nickname = saved.nickname || `设备-${clientId.slice(0, 6)}`;
-      if (Object.hasOwn(saved, 'token')) localStorage.setItem(configKey, JSON.stringify({ endpoint, nickname }));
     } else {
       endpoint = localStorage.getItem('transmit.endpoint') || '';
       nickname = `设备-${clientId.slice(0, 6)}`;
@@ -325,6 +333,6 @@
     clientId ||= String(Date.now());
     nickname ||= `设备-${clientId.slice(0, 6)}`;
   }
-  if (endpoint) connect();
+  if (endpoint && token) connect();
   else { setStatus(status, '请配置文件服务。'); openConfig(); }
 })();
